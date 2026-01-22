@@ -1,0 +1,8 @@
+in MAJOR_PROJECT  folder
+nodemon app.js
+
+
+
+in init folder   new terminal
+cd init
+node index.js

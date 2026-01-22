@@ -1,0 +1,46 @@
+<% layout("/layouts/boilerplate") -%>
+    <div class="row mt-3">
+        <div class="col-8 offset-3">
+            <body>
+                <h3><%= listing.title %></h3>
+
+                <div class="card col-6 show-card" style="width: 18rem;">
+                    <img src="<%= listing.image.url %>" class="card-img-top show-img" alt="listing_image">
+                    <div class="card-body">
+                        <p class="card-text">
+
+                        <ul>
+                            <li> <%= listing.description %></li>
+                            <li> &#8377; <%= Number(listing.price).toLocaleString("en-IN") %></li>
+                            <li> <%= listing.location %></li>
+                            <li> <%= listing.country %></li>
+                        </ul>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="btns">
+                    <a href="/listings/<%= listing._id %>/edit" class="btn btn-dark edit-btn col-1">Edit</a>
+                    <form method="POST" action="/listings/<%= listing._id %>?_method=DELETE">
+                        <button class="btn btn-dark offset-2">Delete</button>
+                    </form>
+                </div>
+                <hr>
+                <div class="mb-3">
+                    <h4>Leave a Review</h4>
+                    <form action="/listings/<%= listing.id %>/reviews" method="POST">
+                        <div class="mb-3 mt-3">
+                            <label for="rating" class="form-label">Rating</label>
+                            <input type="range" min="1" max="5" id="rating" name="review[rating]" class="form-range">
+                        </div>
+                        <div class="mb-3 mt-3">
+                            <label for="comment" class="form-label">Comment</label>
+                            <textarea name="review[comment]" id="comment" cols="30" rows="5" class="form-control"></textarea>
+                        </div>
+                        <button class="btn btn-outline-dark">Submit</button>
+                    </form>
+                </div>
+                <br>
+            </body>
+        </div>
+    </div>
