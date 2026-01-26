@@ -71,13 +71,25 @@ passport.deserializeUser(User.deserializeUser());
 
 app.use((req, res, next) => {
     res.locals.success = req.flash("success");
-    req.flash = req.flash("error");
+    res.locals.error = req.flash("error");
     next();
 });
 
 
 app.use("/listings", listings);
 app.use("/listings/:id/reviews", reviews);
+
+
+
+app.get("/demouser", async (req, res) => {
+    let fakeUser = new User({
+        email: "abc@gmail.com",
+        username: "Rushi",
+    });
+
+    let registeredUser = await User.register(fakeUser, "123");
+    res.send(registeredUser);
+})
 
 
 
