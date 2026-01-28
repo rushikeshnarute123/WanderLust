@@ -21,6 +21,8 @@ const userRouter = require("./routes/user.js");
 
 const MONGO_URL = "mongodb://127.0.0.1:27017/wanderlust";
 
+mongoose.set('strictQuery', false);
+
 main().then(() => {
     console.log("connected to DB");
 }).catch(err => {
@@ -50,7 +52,7 @@ app.get("/", (req, res) => {
 const sessionOptions = {
     secret: "mysupersecreatcode",
     resave: false,
-    saveUnintialized: true,
+    saveUninitialized: false,
     cookie: {
         expires: Date.now() + 7 * 24 * 60 * 60 * 1000,
         maxAge: 7 * 24 * 60 * 60 * 1000,
