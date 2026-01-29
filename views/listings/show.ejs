@@ -10,6 +10,7 @@
                         <p class="card-text">
 
                         <ul>
+                            <li>Owned by <i></i><%= listing.owner.username %></i></li>
                             <li> <%= listing.description %></li>
                             <li> &#8377; <%= Number(listing.price).toLocaleString("en-IN") %></li>
                             <li> <%= listing.location %></li>
@@ -19,12 +20,15 @@
                     </div>
                 </div>
 
+                <% if(currUser && currUser._id.equals(listing.owner._id)) { %>
                 <div class="btns">
                     <a href="/listings/<%= listing._id %>/edit" class="btn btn-dark edit-btn col-1">Edit</a>
                     <form method="POST" action="/listings/<%= listing._id %>?_method=DELETE">
                         <button class="btn btn-dark offset-2">Delete</button>
                     </form>
                 </div>
+                <% } %>
+
                 <hr>
                 <div class="mb-3">
                     <h4>Leave a Review</h4>
