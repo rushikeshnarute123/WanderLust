@@ -13,6 +13,7 @@ const methodOverride = require("method-override");
 const ejsMate = require("ejs-mate");
 const ExpressError = require("./utils/ExpressError.js");
 const session = require("express-session");
+const MongoStore = require("connect-mongo");
 const flash = require("connect-flash");
 const passport = require("passport");
 const LocalStrategy = require("passport-local");
@@ -26,7 +27,8 @@ const userRouter = require("./routes/user.js");
 
 
 
-const MONGO_URL = "mongodb://127.0.0.1:27017/wanderlust";
+// const MONGO_URL = "mongodb://127.0.0.1:27017/wanderlust";
+const dburl = process.env.ATLASDB_URL;
 
 mongoose.set('strictQuery', false);
 
@@ -37,7 +39,8 @@ main().then(() => {
 });
 
 async function main() {
-    await mongoose.connect(MONGO_URL);
+    // await mongoose.connect(MONGO_URL);
+    await mongoose.connect(dburl);
 }
 
 
@@ -55,8 +58,19 @@ app.use(express.static(path.join(__dirname, "public")));
 // });
 
 
+const store = MongoStore.create({
+    mongoUrl: dburl,
+    touchAfter: 24 * 3600,
+});
+
+
+store.on("error", (err) => {
+    console.log("ERROR in MONGO SESSION STORE", err);
+});
+
 
 const sessionOptions = {
+    store,
     secret: "mysupersecreatcode",
     resave: false,
     saveUninitialized: false,
@@ -66,6 +80,7 @@ const sessionOptions = {
         httpOnly: true,
     },
 };
+
 
 app.use(session(sessionOptions));
 app.use(flash());
