@@ -22,6 +22,18 @@
   padding: 0.5rem 3rem 0.5rem 3rem;
 }
 
+.auth{
+  border: 2px solid black;
+  border-radius: 25px;
+  display: inline;
+  margin-right: 0.5rem;
+
+}
+
+.auth:hover {
+  border: 2px solid black;
+}
+
 </style>
 
 
@@ -49,8 +61,8 @@
       <div class="navbar-nav ms-auto">
         <a class="nav-link" href="/listings/new">New Listing</a>
         <% if(!currUser) { %>
-          <a class="nav-link" href="/signup"><b>Sign up</b></a>
-          <a class="nav-link" href="/login"><b>Log in</b></a>
+          <a class="nav-link btn auth" href="/signup"><i class="fa-solid fa-user-plus me-1"></i><b> Sign up</b></a>
+          <a class="nav-link btn auth" href="/login"><i class="fa-solid fa-arrow-right-to-bracket"></i><b> Log in</b></a>
         <% } %>
         
         <% if(currUser) { %>
