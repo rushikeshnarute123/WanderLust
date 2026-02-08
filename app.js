@@ -41,6 +41,7 @@ main().then(() => {
 async function main() {
     // await mongoose.connect(MONGO_URL);
     await mongoose.connect(dburl);
+
 }
 
 
@@ -60,7 +61,10 @@ app.use(express.static(path.join(__dirname, "public")));
 
 const store = MongoStore.create({
     mongoUrl: dburl,
-    touchAfter: 24 * 3600,
+    // crypto: {
+    //     secret: process.env.SECRET,
+    // },
+    touchAfter: 24 * 60 * 60,
 });
 
 
@@ -71,7 +75,7 @@ store.on("error", (err) => {
 
 const sessionOptions = {
     store,
-    secret: "mysupersecreatcode",
+    secret: process.env.SECRET,
     resave: false,
     saveUninitialized: false,
     cookie: {
